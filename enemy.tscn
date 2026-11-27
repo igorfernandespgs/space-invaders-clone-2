@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bod1msm6ylgb6"]
+
+[ext_resource type="Script" uid="uid://em4db8d6nc7v" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://cwnb1it42y1gg" path="res://spritesheet.png" id="2_qi2p4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
+atlas = ExtResource("2_qi2p4")
+region = Rect2(37, 11, 16, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feb5d"]
+size = Vector2(40, 31)
+
+[node name="Enemy" type="Node2D" unique_id=1348001185]
+script = ExtResource("1_4gyqm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=126436448]
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_i3pqv")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1194366576]
+collision_layer = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1950659693]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_feb5d")

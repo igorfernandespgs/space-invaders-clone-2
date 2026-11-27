@@ -7,9 +7,17 @@
 atlas = ExtResource("1_v7oki")
 region = Rect2(52, 21, 1, 5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8qja"]
+size = Vector2(4, 16)
+
 [node name="Bullet" type="Node2D" unique_id=2140689443]
 script = ExtResource("1_v8qja")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=764577268]
 scale = Vector2(3, 3)
 texture = SubResource("AtlasTexture_rtl8c")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1005083372]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=880010507]
+shape = SubResource("RectangleShape2D_v8qja")

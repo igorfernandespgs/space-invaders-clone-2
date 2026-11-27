@@ -5,6 +5,7 @@ class_name Player extends Node2D
 @export var speed: int = 100
 
 var bullet_offset: int = 30
+var bullet_instance: Bullet
 var game_instance: Game
 
 func _ready() -> void:
@@ -18,8 +19,10 @@ func _process(delta: float) -> void:
 		if position.x <= game_instance.world_right_limit:
 			position.x += speed * delta
 	if Input.is_action_just_pressed("shoot"):
-		# TODO: Tipa todas as variáveis
-		var bullet_instance = bullet_scene.instantiate()
+		if bullet_instance:
+			return
+		var new_bullet: Bullet = bullet_scene.instantiate()
+		bullet_instance = new_bullet
 		get_tree().get_first_node_in_group("game").add_child(bullet_instance)
 		bullet_instance.position = position
 		bullet_instance.position.y -= bullet_offset

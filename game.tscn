@@ -2,12 +2,61 @@
 
 [ext_resource type="PackedScene" uid="uid://bvsl7mswx0tki" path="res://player.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://dh64c8ihyu84l" path="res://game.gd" id="1_feb5d"]
-[ext_resource type="PackedScene" uid="uid://cvpe3y21xhyyr" path="res://bullet.tscn" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://qsi5yw6abdpo" path="res://simple_enemies.gd" id="3_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://bod1msm6ylgb6" path="res://enemy.tscn" id="3_feb5d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e2o6t"]
+size = Vector2(1152, 10)
 
 [node name="Game" type="Node2D" unique_id=1772891312 groups=["game"]]
 script = ExtResource("1_feb5d")
 
 [node name="Player" parent="." unique_id=256820955 instance=ExtResource("1_80nbo")]
 position = Vector2(590, 608)
-bullet_scene = ExtResource("2_e2o6t")
 speed = 200
+
+[node name="Walls" type="Node2D" parent="." unique_id=1812842805]
+
+[node name="TopWall" type="Area2D" parent="Walls" unique_id=337517046]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall" unique_id=558739362]
+position = Vector2(576, 5)
+shape = SubResource("RectangleShape2D_e2o6t")
+
+[node name="SimpleEnemies" type="Node2D" parent="." unique_id=2119004079]
+script = ExtResource("3_fc0e3")
+
+[node name="MoveTimer" type="Timer" parent="SimpleEnemies" unique_id=488083581]
+
+[node name="Enemy" parent="SimpleEnemies" unique_id=1348001185 instance=ExtResource("3_feb5d")]
+position = Vector2(360, 47)
+
+[node name="Enemy2" parent="SimpleEnemies" unique_id=621435874 instance=ExtResource("3_feb5d")]
+position = Vector2(408, 47)
+
+[node name="Enemy3" parent="SimpleEnemies" unique_id=487188370 instance=ExtResource("3_feb5d")]
+position = Vector2(456, 47)
+
+[node name="Enemy4" parent="SimpleEnemies" unique_id=914213265 instance=ExtResource("3_feb5d")]
+position = Vector2(504, 47)
+
+[node name="Enemy5" parent="SimpleEnemies" unique_id=1409449816 instance=ExtResource("3_feb5d")]
+position = Vector2(552, 47)
+
+[node name="Enemy6" parent="SimpleEnemies" unique_id=1062384445 instance=ExtResource("3_feb5d")]
+position = Vector2(600, 47)
+
+[node name="Enemy7" parent="SimpleEnemies" unique_id=1849868469 instance=ExtResource("3_feb5d")]
+position = Vector2(648, 47)
+
+[node name="Enemy8" parent="SimpleEnemies" unique_id=252584323 instance=ExtResource("3_feb5d")]
+position = Vector2(696, 47)
+
+[node name="Enemy9" parent="SimpleEnemies" unique_id=985708519 instance=ExtResource("3_feb5d")]
+position = Vector2(744, 47)
+
+[node name="Enemy10" parent="SimpleEnemies" unique_id=1250805777 instance=ExtResource("3_feb5d")]
+position = Vector2(792, 47)
+
+[node name="Enemy11" parent="SimpleEnemies" unique_id=1942011286 instance=ExtResource("3_feb5d")]
+position = Vector2(840, 47)
