@@ -3,23 +3,13 @@ class_name Bullet extends Node2D
 
 @export var speed = 250
 
-# TODO: Tirar
-var area: Area2D
-
-
-func _ready() -> void:
-	# TODO: Tirar
-	area = $Area2D
-	area.area_entered.connect(_on_area_entered)
-
 
 func _process(delta: float) -> void:
 	position.y += speed * -1 * delta
 
-# TODO: Conectar pelo editor
-func _on_area_entered(other: Area2D) -> void:
-	#TODO: usar owner
-	var entity: Node2D = other.get_parent()
-	if entity.has_method("die"):
+
+func _on_area_2d_area_entered(other: Area2D) -> void:
+	var entity: Node = other.owner
+	if entity is Enemy:
 		entity.die()
 	queue_free()

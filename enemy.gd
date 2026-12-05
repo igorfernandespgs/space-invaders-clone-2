@@ -1,7 +1,15 @@
 @icon ("res://addons/at-icons/node2d/ghost.svg")
-class_name Enemy extends Node
+class_name Enemy extends Node2D
+
+var size: Vector2
+
+@onready var sprite_2d: Sprite2D = $Sprite2D
+
+
+func _ready() -> void:
+	size = sprite_2d.texture.get_size()
+
 
 func die():
 	print("enemy %s hit" % [self.name])
-	Game.add_score(10)
 	queue_free()
