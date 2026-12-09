@@ -29,6 +29,7 @@ script = ExtResource("3_fc0e3")
 move_timer = NodePath("MoveTimer")
 
 [node name="MoveTimer" type="Timer" parent="SimpleEnemies" unique_id=488083581]
+unique_name_in_owner = true
 autostart = true
 
 [node name="Enemy" parent="SimpleEnemies" unique_id=1348001185 instance=ExtResource("3_feb5d")]
