@@ -1,1 +1,0 @@
-class_name SimpleEnemies extends EnemyGroup

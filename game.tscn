@@ -2,8 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bvsl7mswx0tki" path="res://player.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://dh64c8ihyu84l" path="res://game.gd" id="1_feb5d"]
-[ext_resource type="Script" uid="uid://qsi5yw6abdpo" path="res://simple_enemies.gd" id="3_fc0e3"]
+[ext_resource type="Script" uid="uid://flf7vtsa5j2g" path="res://enemy_swarm.gd" id="3_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://bod1msm6ylgb6" path="res://enemy.tscn" id="3_feb5d"]
+[ext_resource type="Script" uid="uid://dknkvt3e21ym2" path="res://enemy_group.gd" id="4_7jktm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e2o6t"]
 size = Vector2(1152, 10)
@@ -23,78 +24,80 @@ speed = 200
 position = Vector2(576, 5)
 shape = SubResource("RectangleShape2D_e2o6t")
 
-[node name="SimpleEnemies" type="Node2D" parent="." unique_id=2119004079 node_paths=PackedStringArray("move_timer")]
-position = Vector2(576, 71)
+[node name="EnemySwarm" type="Node2D" parent="." unique_id=843295742]
 script = ExtResource("3_fc0e3")
-move_timer = NodePath("MoveTimer")
 
-[node name="MoveTimer" type="Timer" parent="SimpleEnemies" unique_id=488083581]
+[node name="MoveTimer" type="Timer" parent="EnemySwarm" unique_id=488083581]
 unique_name_in_owner = true
 autostart = true
 
-[node name="Enemy" parent="SimpleEnemies" unique_id=1348001185 instance=ExtResource("3_feb5d")]
+[node name="SimpleEnemies" type="Node2D" parent="EnemySwarm" unique_id=2119004079]
+position = Vector2(576, 71)
+script = ExtResource("4_7jktm")
+
+[node name="Enemy" parent="EnemySwarm/SimpleEnemies" unique_id=1348001185 instance=ExtResource("3_feb5d")]
 position = Vector2(-240, 0)
 
-[node name="Enemy2" parent="SimpleEnemies" unique_id=621435874 instance=ExtResource("3_feb5d")]
+[node name="Enemy2" parent="EnemySwarm/SimpleEnemies" unique_id=621435874 instance=ExtResource("3_feb5d")]
 position = Vector2(-192, 0)
 
-[node name="Enemy3" parent="SimpleEnemies" unique_id=487188370 instance=ExtResource("3_feb5d")]
+[node name="Enemy3" parent="EnemySwarm/SimpleEnemies" unique_id=487188370 instance=ExtResource("3_feb5d")]
 position = Vector2(-144, 0)
 
-[node name="Enemy4" parent="SimpleEnemies" unique_id=914213265 instance=ExtResource("3_feb5d")]
+[node name="Enemy4" parent="EnemySwarm/SimpleEnemies" unique_id=914213265 instance=ExtResource("3_feb5d")]
 position = Vector2(-96, 0)
 
-[node name="Enemy5" parent="SimpleEnemies" unique_id=1409449816 instance=ExtResource("3_feb5d")]
+[node name="Enemy5" parent="EnemySwarm/SimpleEnemies" unique_id=1409449816 instance=ExtResource("3_feb5d")]
 position = Vector2(-48, 0)
 
-[node name="Enemy6" parent="SimpleEnemies" unique_id=1062384445 instance=ExtResource("3_feb5d")]
+[node name="Enemy6" parent="EnemySwarm/SimpleEnemies" unique_id=1062384445 instance=ExtResource("3_feb5d")]
 
-[node name="Enemy7" parent="SimpleEnemies" unique_id=1849868469 instance=ExtResource("3_feb5d")]
+[node name="Enemy7" parent="EnemySwarm/SimpleEnemies" unique_id=1849868469 instance=ExtResource("3_feb5d")]
 position = Vector2(48, 0)
 
-[node name="Enemy8" parent="SimpleEnemies" unique_id=252584323 instance=ExtResource("3_feb5d")]
+[node name="Enemy8" parent="EnemySwarm/SimpleEnemies" unique_id=252584323 instance=ExtResource("3_feb5d")]
 position = Vector2(96, 0)
 
-[node name="Enemy9" parent="SimpleEnemies" unique_id=985708519 instance=ExtResource("3_feb5d")]
+[node name="Enemy9" parent="EnemySwarm/SimpleEnemies" unique_id=985708519 instance=ExtResource("3_feb5d")]
 position = Vector2(144, 0)
 
-[node name="Enemy10" parent="SimpleEnemies" unique_id=1250805777 instance=ExtResource("3_feb5d")]
+[node name="Enemy10" parent="EnemySwarm/SimpleEnemies" unique_id=1250805777 instance=ExtResource("3_feb5d")]
 position = Vector2(192, 0)
 
-[node name="Enemy11" parent="SimpleEnemies" unique_id=1942011286 instance=ExtResource("3_feb5d")]
+[node name="Enemy11" parent="EnemySwarm/SimpleEnemies" unique_id=1942011286 instance=ExtResource("3_feb5d")]
 position = Vector2(240, 0)
 
-[node name="Enemy12" parent="SimpleEnemies" unique_id=1195248502 instance=ExtResource("3_feb5d")]
+[node name="Enemy12" parent="EnemySwarm/SimpleEnemies" unique_id=1195248502 instance=ExtResource("3_feb5d")]
 position = Vector2(-240, 37)
 
-[node name="Enemy13" parent="SimpleEnemies" unique_id=1389676737 instance=ExtResource("3_feb5d")]
+[node name="Enemy13" parent="EnemySwarm/SimpleEnemies" unique_id=1389676737 instance=ExtResource("3_feb5d")]
 position = Vector2(-192, 37)
 
-[node name="Enemy14" parent="SimpleEnemies" unique_id=1499653734 instance=ExtResource("3_feb5d")]
+[node name="Enemy14" parent="EnemySwarm/SimpleEnemies" unique_id=1499653734 instance=ExtResource("3_feb5d")]
 position = Vector2(-144, 37)
 
-[node name="Enemy15" parent="SimpleEnemies" unique_id=1555633721 instance=ExtResource("3_feb5d")]
+[node name="Enemy15" parent="EnemySwarm/SimpleEnemies" unique_id=1555633721 instance=ExtResource("3_feb5d")]
 position = Vector2(-96, 37)
 
-[node name="Enemy16" parent="SimpleEnemies" unique_id=1683068581 instance=ExtResource("3_feb5d")]
+[node name="Enemy16" parent="EnemySwarm/SimpleEnemies" unique_id=1683068581 instance=ExtResource("3_feb5d")]
 position = Vector2(-48, 37)
 
-[node name="Enemy17" parent="SimpleEnemies" unique_id=653755244 instance=ExtResource("3_feb5d")]
+[node name="Enemy17" parent="EnemySwarm/SimpleEnemies" unique_id=653755244 instance=ExtResource("3_feb5d")]
 position = Vector2(0, 37)
 
-[node name="Enemy18" parent="SimpleEnemies" unique_id=1709543167 instance=ExtResource("3_feb5d")]
+[node name="Enemy18" parent="EnemySwarm/SimpleEnemies" unique_id=1709543167 instance=ExtResource("3_feb5d")]
 position = Vector2(48, 37)
 
-[node name="Enemy19" parent="SimpleEnemies" unique_id=222218930 instance=ExtResource("3_feb5d")]
+[node name="Enemy19" parent="EnemySwarm/SimpleEnemies" unique_id=222218930 instance=ExtResource("3_feb5d")]
 position = Vector2(96, 37)
 
-[node name="Enemy20" parent="SimpleEnemies" unique_id=989216351 instance=ExtResource("3_feb5d")]
+[node name="Enemy20" parent="EnemySwarm/SimpleEnemies" unique_id=989216351 instance=ExtResource("3_feb5d")]
 position = Vector2(144, 37)
 
-[node name="Enemy21" parent="SimpleEnemies" unique_id=157975276 instance=ExtResource("3_feb5d")]
+[node name="Enemy21" parent="EnemySwarm/SimpleEnemies" unique_id=157975276 instance=ExtResource("3_feb5d")]
 position = Vector2(192, 37)
 
-[node name="Enemy22" parent="SimpleEnemies" unique_id=1010333544 instance=ExtResource("3_feb5d")]
+[node name="Enemy22" parent="EnemySwarm/SimpleEnemies" unique_id=1010333544 instance=ExtResource("3_feb5d")]
 position = Vector2(240, 37)
 
-[connection signal="enemy_in_group_died" from="SimpleEnemies" to="." method="_on_simple_enemies_enemy_in_group_died"]
+[connection signal="enemy_in_group_died" from="EnemySwarm" to="." method="_on_enemy_swarm_enemy_in_group_died"]

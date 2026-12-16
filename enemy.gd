@@ -1,7 +1,7 @@
 @icon ("res://addons/at-icons/node2d/ghost.svg")
 class_name Enemy extends Node2D
 
-var size: Vector2
+var size: Vector2i
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
